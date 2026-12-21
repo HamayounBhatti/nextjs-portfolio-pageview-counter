@@ -1,14 +1,38 @@
-"use client";
+import type { Metadata } from "next";
 import { Github, Mail, Linkedin, Facebook, Instagram, Contact } from "lucide-react";
 import Link from "next/link";
 import { Navigation } from "../components/nav";
 import { Card } from "../components/card";
 import Chatbot from "../components/Chatbot";
 
+export const metadata: Metadata = {
+  title: "Contact — Software Engineer in Lahore",
+  description:
+    "Contact Hamayoun Bhatti, Software Engineer in Lahore, Pakistan, for Laravel and Next.js development, FBR e-invoicing and web application work.",
+  alternates: {
+    canonical: "/contact",
+  },
+  openGraph: {
+    title: "Contact — Software Engineer in Lahore | Hamayoun Bhatti",
+    description:
+      "Contact Hamayoun Bhatti, Software Engineer in Lahore, Pakistan, for Laravel and Next.js development, FBR e-invoicing and web application work.",
+    url: "https://hamayounbhatti.vercel.app/contact",
+    siteName: "Hamayoun Bhatti",
+    locale: "en_US",
+    type: "website",
+  },
+  twitter: {
+    title: "Contact — Software Engineer in Lahore | Hamayoun Bhatti",
+    description:
+      "Contact Hamayoun Bhatti, Software Engineer in Lahore, Pakistan, for Laravel and Next.js development, FBR e-invoicing and web application work.",
+    card: "summary_large_image",
+  },
+};
+
 const socials = [
 	{
 		icon: <Linkedin size={20} />,
-		href: "linkedin.com/in/hamayoun-bhatti-271516166",
+		href: "https://www.linkedin.com/in/hamayoun-bhatti-271516166",
 		label: "Linkedin",
 		handle: "Hamayoun Bhatti",
 	},
@@ -40,20 +64,32 @@ const socials_1 = [
 	},
 	{
 		icon: <Contact size={20} />,
-		href: "https://wa.me/03077529404?text=I'm%20interested%20in%20your%20services",
+		href: "https://wa.me/923077529404?text=I'm%20interested%20in%20your%20services",
 		label: "Whatsapp",
 		handle: "Hamayoun Bhatti",
 	},
 ];
 
-export default function Example() {
+export default function ContactPage() {
 	return (
 		<div className=" bg-gradient-to-tl from-zinc-900/0 via-zinc-900 to-zinc-900/0">
 			<Navigation />
+			<div className="px-6 pt-32 mx-auto max-w-7xl lg:px-8">
+				<div className="max-w-2xl mx-auto text-center">
+					<h1 className="text-3xl font-bold tracking-tight text-zinc-100 sm:text-4xl font-display">
+						Contact Hamayoun Bhatti
+					</h1>
+					<p className="mt-4 text-zinc-400">
+						For project enquiries about Laravel development, Next.js
+						applications or FBR e-invoicing work, reach me through any of
+						the channels below.
+					</p>
+				</div>
+			</div>
 			<div className="container flex items-center justify-center min-h-screen px-4 mx-auto">
 				<div className="grid w-full grid-cols-1 gap-8 mx-auto mt-32 sm:mt-0 sm:grid-cols-3 lg:gap-16">
 					{socials.map((s) => (
-						<Card>
+						<Card key={s.label}>
 							<Link
 								href={s.href}
 								target="_blank"
@@ -82,7 +118,7 @@ export default function Example() {
 			<div className="container flex items-center justify-center min-h-screen px-4 mx-auto">
 				<div className="grid w-full grid-cols-1 gap-8 mx-auto mt-32 sm:mt-0 sm:grid-cols-3 lg:gap-16">
 					{socials_1.map((s) => (
-						<Card>
+						<Card key={s.label}>
 							<Link
 								href={s.href}
 								target="_blank"
@@ -110,7 +146,7 @@ export default function Example() {
 			</div>
 			<Chatbot />
 		</div>
-		
-		
+
+
 	);
 }

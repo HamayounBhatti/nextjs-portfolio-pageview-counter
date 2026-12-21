@@ -1,8 +1,34 @@
+import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import React from "react";
 import { Navigation } from "../components/nav";
 import { Card } from "../components/card";
 import Chatbot from "../components/Chatbot";
+
+export const metadata: Metadata = {
+  title: "Resume — Software Engineer / Team Lead, Lahore",
+  description:
+    "Hamayoun Bhatti's resume: Software Engineer / Team Lead at XConsol, Lahore. Laravel, Next.js, React, TypeScript and REST API experience since 2021.",
+  alternates: {
+    canonical: "/resume",
+  },
+  openGraph: {
+    title: "Resume — Software Engineer / Team Lead, Lahore | Hamayoun Bhatti",
+    description:
+      "Hamayoun Bhatti's resume: Software Engineer / Team Lead at XConsol, Lahore. Laravel, Next.js, React, TypeScript and REST API experience since 2021.",
+    url: "https://hamayounbhatti.vercel.app/resume",
+    siteName: "Hamayoun Bhatti",
+    locale: "en_US",
+    type: "profile",
+  },
+  twitter: {
+    title: "Resume — Software Engineer / Team Lead, Lahore | Hamayoun Bhatti",
+    description:
+      "Hamayoun Bhatti's resume: Software Engineer / Team Lead at XConsol, Lahore. Laravel, Next.js, React, TypeScript and REST API experience since 2021.",
+    card: "summary_large_image",
+  },
+};
 
 export default function ResumePage() {
   return (
@@ -12,10 +38,25 @@ export default function ResumePage() {
       <div className="max-w-4xl mx-auto">
         <header className="mb-10 flex flex-col sm:flex-row sm:justify-between gap-6">
           <div className="flex-1">
-            <h1 className="text-3xl font-bold mt-4">Muhammad Hamayoun Zaheer Bhatti</h1>
-            <p className="text-sm text-gray-300 mt-4">Software Engineer</p>
-            <p className="mt-4">House Number 529 Sector 2 Block D1, Township, Lahore, Pakistan</p>
-            <p className="mt-4 mb-4">📞 0307-7529404 | 📧 hamayounzaheer786@gmail.com</p>
+            <h1 className="text-3xl font-bold mt-4">Hamayoun Bhatti</h1>
+            <p className="text-sm text-gray-400 mt-2">Muhammad Hamayoun Zaheer Bhatti</p>
+            <p className="text-sm text-gray-300 mt-4">Software Engineer / Team Lead</p>
+            <p className="mt-4">Lahore, Pakistan</p>
+            <p className="mt-4 mb-4">
+              📧{" "}
+              <a href="mailto:hamayounzaheer786@gmail.com" className="hover:text-blue-400 underline">
+                hamayounzaheer786@gmail.com
+              </a>{" "}
+              |{" "}
+              <a
+                href="https://www.linkedin.com/in/hamayoun-bhatti-271516166"
+                className="hover:text-blue-400 underline"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                LinkedIn
+              </a>
+            </p>
             <a
               href="https://hamayounbhatti.vercel.app"
               className="text-white underline"
@@ -26,7 +67,7 @@ export default function ResumePage() {
             </a>
         <h2 className="text-xl font-semibold border-b border-gray-700 pb-1 mb-2 mt-4">Profile</h2>
           <p>
-            I'm Hamayoun Bhatti, a passionate Web Developer with 3+ years of experience. I specialize in Laravel and Next.js,
+            I'm Hamayoun Bhatti, a Software Engineer who has been building web applications since 2021. I specialize in Laravel and Next.js,
             combining back-end and front-end skills to build dynamic, efficient, and user-friendly solutions.
           </p>
           <p className="mt-2">
@@ -35,9 +76,12 @@ export default function ResumePage() {
           </p>
           </div>
           <div className="shrink-0">
-            <img
+            <Image
               src="/hamayoun_resume.PNG"
-              alt="Hamayoun Bhatti"
+              alt="Hamayoun Bhatti, Software Engineer in Lahore"
+              width={300}
+              height={400}
+              sizes="(max-width: 640px) 100vw, 300px"
               className="w-[300px] h-[400px] object-cover object-top rounded-t-none rounded-b-full shadow-lg mx-auto sm:mx-0"
             />
           </div>
@@ -111,8 +155,7 @@ export default function ResumePage() {
           <h2 className="text-xl font-semibold border-b border-gray-700 pb-1 mb-2">Personal Details</h2>
           <ul className="text-sm">
             <li><strong>Nationality:</strong> Pakistani</li>
-            <li><strong>Date of Birth:</strong> 10 May 1998</li>
-            <li><strong>Place of Birth:</strong> Lahore</li>
+            <li><strong>Location:</strong> Lahore, Pakistan</li>
           </ul>
         </section>
 

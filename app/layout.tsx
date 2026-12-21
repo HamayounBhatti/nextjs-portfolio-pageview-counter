@@ -5,19 +5,24 @@ import { Metadata } from "next";
 import { Analytics } from "./components/analytics";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://hamayounbhatti.vercel.app"),
   title: {
-    default: "Hamayoun Bhatti",
-    template: "%s | chronark.com",
+    default: "Hamayoun Bhatti — Software Engineer in Lahore | Laravel & Next.js",
+    template: "%s | Hamayoun Bhatti",
   },
-  description: "Founder of Hamayoun Bhatti",
+  description:
+    "Hamayoun Bhatti is a Software Engineer and Team Lead in Lahore, Pakistan, building Laravel and Next.js web apps, REST APIs and FBR e-invoicing systems.",
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
-    title: "Hamayoun Bhatti",
+    title: "Hamayoun Bhatti — Software Engineer in Lahore | Laravel & Next.js",
     description:
-      "Founder of Hamayoun Bhatti",
+      "Hamayoun Bhatti is a Software Engineer and Team Lead in Lahore, Pakistan, building Laravel and Next.js web apps, REST APIs and FBR e-invoicing systems.",
     url: "https://hamayounbhatti.vercel.app/",
     siteName: "Hamayoun Bhatti",
-    locale: "en-US",
-    type: "website",
+    locale: "en_US",
+    type: "profile",
   },
   robots: {
     index: true,
@@ -31,13 +36,33 @@ export const metadata: Metadata = {
     },
   },
   twitter: {
-    title: "Chronark",
+    title: "Hamayoun Bhatti — Software Engineer in Lahore | Laravel & Next.js",
+    description:
+      "Hamayoun Bhatti is a Software Engineer and Team Lead in Lahore, Pakistan, building Laravel and Next.js web apps, REST APIs and FBR e-invoicing systems.",
     card: "summary_large_image",
   },
   icons: {
     shortcut: "/logo_1.png",
   },
 };
+
+const personLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": "https://hamayounbhatti.vercel.app/#person",
+  name: "Hamayoun Bhatti",
+  alternateName: "Muhammad Hamayoun Zaheer Bhatti",
+  url: "https://hamayounbhatti.vercel.app/",
+  jobTitle: "Software Engineer / Team Lead",
+  worksFor: { "@type": "Organization", name: "XConsol", url: "https://xconsol.com/" },
+  address: { "@type": "PostalAddress", addressLocality: "Lahore", addressCountry: "PK" },
+  knowsAbout: ["Laravel", "Next.js", "React", "TypeScript", "PHP", "MySQL", "REST APIs", "FBR Digital Invoicing", "ERPNext"],
+  sameAs: [
+    "https://github.com/HamayounBhatti",
+    "https://www.linkedin.com/in/hamayoun-bhatti-271516166",
+  ],
+};
+
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
@@ -62,6 +87,10 @@ export default function RootLayout({
         className={`bg-black ${process.env.NODE_ENV === "development" ? "debug-screens" : undefined
           }`}
       >
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personLd) }}
+        />
         {children}
       </body>
     </html>
