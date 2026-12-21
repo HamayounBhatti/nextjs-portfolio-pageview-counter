@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import React from "react";
 import { Navigation } from "../components/nav";
@@ -5,6 +7,30 @@ import { Card } from "../components/card";
 import Chatbot from "../components/Chatbot";
 
 export const revalidate = 60;
+
+export const metadata: Metadata = {
+  title: "Projects — Laravel & Next.js Work",
+  description:
+    "Selected projects by Hamayoun Bhatti: JobSkills, Asaan FBR e-invoicing, UrbanSole Claim Utility and more — built with Laravel, Next.js and MySQL.",
+  alternates: {
+    canonical: "/projects",
+  },
+  openGraph: {
+    title: "Projects — Laravel & Next.js Work | Hamayoun Bhatti",
+    description:
+      "Selected projects by Hamayoun Bhatti: JobSkills, Asaan FBR e-invoicing, UrbanSole Claim Utility and more — built with Laravel, Next.js and MySQL.",
+    url: "https://hamayounbhatti.vercel.app/projects",
+    siteName: "Hamayoun Bhatti",
+    locale: "en_US",
+    type: "website",
+  },
+  twitter: {
+    title: "Projects — Laravel & Next.js Work | Hamayoun Bhatti",
+    description:
+      "Selected projects by Hamayoun Bhatti: JobSkills, Asaan FBR e-invoicing, UrbanSole Claim Utility and more — built with Laravel, Next.js and MySQL.",
+    card: "summary_large_image",
+  },
+};
 
 const projects = [
   {
@@ -16,15 +42,15 @@ const projects = [
     technologies: ["PHP", "Laravel", "CSS", "Bootstrap", "Javascript", "jQuery", "MySql"],
   },
   {
-    slug: "my_portfolio",
+    slug: "my-portfolio",
     title: "My Portfolio",
-    description: "Hamayoun Bhatti's portfolio highlights his expertise as a Junior Software Engineer specializing in Laravel, showcasing projects, professional experience, and personal interests in an engaging, user-friendly design.",
+    description: "Hamayoun Bhatti's portfolio website, built with Next.js and TypeScript to showcase his Laravel and Next.js project work, professional experience and skills in a fast, modern design.",
     date: "2024-02-10",
     image: "/my-portfolio.png",
-    technologies: ["PHP", "Laravel", "CSS", "Bootstrap", "Javascript", "jQuery"],
+    technologies: ["Next.js", "TypeScript", "React", "Tailwind CSS"],
   },
   {
-    slug: "claim_utility",
+    slug: "urbansole-claim-utility",
     title: "Urbansole Claim Utility",
     description: "A Laravel-based claim management system designed for UrbanSole to streamline the shoe claim process. Shops can create claims, which are reviewed by QA to determine if they are claimable, repairable, or rejected. Approved claims are forwarded to the respective distribution centers for processing. The system features complete CRUD operations, role-based access control, claim settlement reports, and a structured workflow for efficient tracking. Built with Laravel and JavaScript, it ensures seamless claim handling from start to finish.",
     date: "2025-01-21",
@@ -32,7 +58,7 @@ const projects = [
     technologies: ["PHP", "Laravel", "CSS", "Bootstrap", "Javascript", "jQuery"],
   },
     {
-    slug: "asaan_fbr",
+    slug: "asaan-fbr",
     title: "Asaan FBR",
     description: "Asaan FBR – A PRAL-integrated digital invoicing platform for businesses in Pakistan, built to comply with FBR e-invoicing regulations. I contributed to the frontend development, focusing on creating a user-friendly interface, smooth navigation, and responsive layouts for real-time invoice tracking and compliance management.",
     date: "2025-07-24",
@@ -47,11 +73,13 @@ export default function ProjectsPage() {
       <Navigation />
       <div className="px-6 pt-20 mx-auto space-y-8 max-w-7xl lg:px-8 md:space-y-16 md:pt-24 lg:pt-32">
         <div className="max-w-2xl mx-auto lg:mx-0">
-          <h2 className="text-3xl font-bold tracking-tight text-zinc-100 sm:text-4xl">
+          <h1 className="text-3xl font-bold tracking-tight text-zinc-100 sm:text-4xl font-display">
             Projects
-          </h2>
+          </h1>
           <p className="mt-4 text-zinc-400">
             Some of the projects are from work and some are on my own time.
+            Each project opens a case study covering the problem, my role,
+            the stack and what was built.
           </p>
         </div>
         <div className="w-full h-px bg-zinc-800" />
@@ -61,9 +89,12 @@ export default function ProjectsPage() {
             <Card key={project.slug}>
               <Link href={`/projects/${project.slug}`}>
                 <article className="relative w-full h-full p-4 md:p-8">
-                  <img
+                  <Image
                     src={project.image}
                     alt={project.title}
+                    width={800}
+                    height={450}
+                    sizes="(max-width: 1024px) 100vw, 50vw"
                     className="w-full h-48 object-cover rounded-lg"
                   />
                   <div className="flex items-center justify-between gap-2 mt-4">

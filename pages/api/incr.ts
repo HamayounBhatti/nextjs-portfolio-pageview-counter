@@ -1,7 +1,6 @@
 import { Redis } from "@upstash/redis";
 import { NextRequest, NextResponse } from "next/server";
 
-const redis = Redis.fromEnv();
 export const config = {
   runtime: "edge",
 };
@@ -10,6 +9,10 @@ export default async function incr(req: NextRequest): Promise<NextResponse> {
   if (req.method !== "POST") {
     return new NextResponse("use POST", { status: 405 });
   }
+  if (!process.env.UPSTASH_REDIS_REST_URL || !process.env.UPSTASH_REDIS_REST_TOKEN) {
+    return new NextResponse(null, { status: 202 });
+  }
+  const redis = Redis.fromEnv();
   if (req.headers.get("Content-Type") !== "application/json") {
     return new NextResponse("must be json", { status: 400 });
   }
