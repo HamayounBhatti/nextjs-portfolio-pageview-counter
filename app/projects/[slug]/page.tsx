@@ -70,11 +70,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       siteName: "Hamayoun Bhatti",
       locale: "en_US",
       type: "article",
+      images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Hamayoun Bhatti — Software Engineer in Lahore" }],
     },
     twitter: {
       title: `${project.title} | Hamayoun Bhatti`,
       description: project.description,
       card: "summary_large_image",
+      images: ["/twitter-image"],
     },
   };
 }

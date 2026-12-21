@@ -23,6 +23,14 @@ export const metadata: Metadata = {
     siteName: "Hamayoun Bhatti",
     locale: "en_US",
     type: "profile",
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "Hamayoun Bhatti — Software Engineer in Lahore",
+      },
+    ],
   },
   robots: {
     index: true,
@@ -40,6 +48,7 @@ export const metadata: Metadata = {
     description:
       "Hamayoun Bhatti is a Software Engineer and Team Lead in Lahore, Pakistan, building Laravel and Next.js web apps, REST APIs and FBR e-invoicing systems.",
     card: "summary_large_image",
+    images: ["/twitter-image"],
   },
   icons: {
     shortcut: "/logo_1.png",

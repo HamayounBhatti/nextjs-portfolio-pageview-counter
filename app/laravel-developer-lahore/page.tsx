@@ -19,12 +19,14 @@ export const metadata: Metadata = {
     siteName: "Hamayoun Bhatti",
     locale: "en_US",
     type: "website",
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Hamayoun Bhatti — Software Engineer in Lahore" }],
   },
   twitter: {
     title: "Laravel Developer in Lahore, Pakistan | Hamayoun Bhatti",
     description:
       "Hire Hamayoun Bhatti, a Laravel developer in Lahore, Pakistan, for SaaS backends, REST APIs, admin panels and FBR e-invoicing integrations.",
     card: "summary_large_image",
+      images: ["/twitter-image"],
   },
 };
 
