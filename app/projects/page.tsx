@@ -23,12 +23,14 @@ export const metadata: Metadata = {
     siteName: "Hamayoun Bhatti",
     locale: "en_US",
     type: "website",
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Hamayoun Bhatti — Software Engineer in Lahore" }],
   },
   twitter: {
     title: "Projects — Laravel & Next.js Work | Hamayoun Bhatti",
     description:
       "Selected projects by Hamayoun Bhatti: JobSkills, Asaan FBR e-invoicing, UrbanSole Claim Utility and more — built with Laravel, Next.js and MySQL.",
     card: "summary_large_image",
+      images: ["/twitter-image"],
   },
 };
 
